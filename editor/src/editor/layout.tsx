@@ -19,7 +19,6 @@ import { EditorInspector } from "./layout/inspector";
 import { EditorAnimation } from "./layout/animation";
 import { EditorAssetsBrowser } from "./layout/assets-browser";
 import { EditorMarketplaceBrowser } from "./layout/marketplace";
-import { EditorNotes } from "./layout/notes";
 
 export interface IEditorLayoutProps {
 	/**
@@ -67,10 +66,6 @@ export class EditorLayout extends Component<IEditorLayoutProps> {
 	 * The marketplace browser of the editor.
 	 */
 	public marketplace: EditorMarketplaceBrowser | null;
-	/**
-	 * The notes panel of the editor.
-	 */
-	public notes: EditorNotes;
 
 	/**
 	 * Observable for when the layout has changed.
@@ -87,7 +82,6 @@ export class EditorLayout extends Component<IEditorLayoutProps> {
 		"assets-browser": <EditorAssetsBrowser editor={this.props.editor} ref={(r) => (this.assets = r!)} />,
 		animations: <EditorAnimation editor={this.props.editor} ref={(r) => (this.animations = r!)} />,
 		marketplace: <EditorMarketplaceBrowser editor={this.props.editor} ref={(r) => (this.marketplace = r)} />,
-		notes: <EditorNotes editor={this.props.editor} ref={(r) => (this.notes = r!)} />,
 	};
 
 	private _layoutVersion: string = "5.0.0-alpha.2";

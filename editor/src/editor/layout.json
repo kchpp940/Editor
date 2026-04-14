@@ -78,14 +78,6 @@
 								"component": "console",
 								"enableClose": false,
 								"enableRenderOnDemand": false
-							},
-							{
-								"type": "tab",
-								"id": "notes",
-								"name": "Notes",
-								"component": "notes",
-								"enableClose": false,
-								"enableRenderOnDemand": false
 							}
 						]
 					}

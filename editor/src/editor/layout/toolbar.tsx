@@ -42,7 +42,6 @@ export class EditorToolbar extends Component<IEditorToolbarProps> {
 		ipcRenderer.on("editor:open-project", () => this._handleOpenProject());
 		ipcRenderer.on("editor:open-vscode", () => this._handleOpenVisualStudioCode());
 		ipcRenderer.on("editor:toggle-marketplace", () => this._handleToggleMarketplace());
-		ipcRenderer.on("editor:show-notes", () => this.props.editor.layout.selectTab("notes"));
 
 		this._nodeCommands = getNodeCommands(this.props.editor);
 		this._meshCommands = getMeshCommands(this.props.editor);
@@ -208,20 +207,16 @@ export class EditorToolbar extends Component<IEditorToolbarProps> {
 					</MenubarMenu>
 
 					{/* View */}
-					<MenubarMenu>
-						<MenubarTrigger>Views</MenubarTrigger>
-						<MenubarContent className="border-black/50">
-							<MenubarItem onClick={() => this.props.editor.layout.selectTab("notes")}>Notes</MenubarItem>
-							{this.props.editor.state.enableExperimentalFeatures && (
-								<>
-									<MenubarSeparator />
-									<MenubarCheckboxItem checked={this.props.editor.state.openedTabs.includes("marketplace")} onClick={() => this._handleToggleMarketplace()}>
-										Marketplace
-									</MenubarCheckboxItem>
-								</>
-							)}
-						</MenubarContent>
-					</MenubarMenu>
+					{this.props.editor.state.enableExperimentalFeatures && (
+						<MenubarMenu>
+							<MenubarTrigger>Views</MenubarTrigger>
+							<MenubarContent className="border-black/50">
+								<MenubarCheckboxItem checked={this.props.editor.state.openedTabs.includes("marketplace")} onClick={() => this._handleToggleMarketplace()}>
+									Marketplace
+								</MenubarCheckboxItem>
+							</MenubarContent>
+						</MenubarMenu>
+					)}
 
 					{/* Window */}
 					<MenubarMenu>

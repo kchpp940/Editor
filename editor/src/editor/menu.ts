@@ -204,28 +204,21 @@ export function setupEditorMenu(options: { enableExperimentalFeatures: boolean; 
 					})),
 				],
 			},
-			{
-				label: "Views",
-				submenu: [
-					{
-						label: "Notes",
-						click: () => BrowserWindow.getFocusedWindow()?.webContents.send("editor:show-notes"),
-					},
-					...(options.enableExperimentalFeatures
-						? [
-								{
-									type: "separator",
-								},
+			...(options.enableExperimentalFeatures
+				? [
+						{
+							label: "Views",
+							submenu: [
 								{
 									label: "Marketplace",
 									type: "checkbox" as MenuItem["type"],
 									checked: options.openedTabs?.includes("marketplace"),
 									click: () => BrowserWindow.getFocusedWindow()?.webContents.send("editor:toggle-marketplace"),
 								},
-							]
-						: []),
-				],
-			},
+							],
+						},
+					]
+				: []),
 			{
 				label: "Window",
 				submenu: [
